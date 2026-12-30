@@ -2,8 +2,19 @@
 - title: HDF5-related CVE issues from cve.org
   url: https://www.cve.org/CVERecord/SearchResults?query=hdf5
   issues:
+    - id: CVE-2026-102935
+      url: https://www.cve.org/CVERecord?id=CVE-2026-102935
+      fix_releases:
+        - 2.3.0 
+      commit_hash: 4c8f64a141097e7704ea50ac839f63ea0387cc5d
+      commit_url: https://github.com/HDFGroup/hdf5/commit/4c8f64a141097e7704ea50ac839f63ea0387cc5d
+      description: >-
+         Running h5repack on the malicious HDF5 file crashes with ASAN double-free in
+         copy_refs_attr while duplicating reference-valued attributes. The function frees
+         both buf and refbuf even when they alias the same allocation (or when cleanup runs
+         twice), leading to a double free.
     - id: CVE-2026-92627
-      url: 
+      url: https://www.cve.org/CVERecord?id=CVE-2026-92627
       fix_releases:
         - 1.14.2
       commit_hash: f89d5ec3db0a4c8df0f4fba418f96c365a20fb04
@@ -11,6 +22,16 @@
       description: >-
          Prior to version 1.14.2, an attacker who can control an `h5` file parsed by HDF5 can
          trigger a heap use-after-free condition in the H5T__conv_f_f function.
+    - id: CVE-2026-41480
+      url: https://www.cve.org/CVERecord?id=CVE-2026-41480
+      fix_releases:
+        - 2.2.0
+      commit_hash: 0e46bb7450c09f02bee11d3036e79fe7509e2d52
+      commit_url: https://github.com/HDFGroup/hdf5/commit/0e46bb7450c09f02bee11d3036e79fe7509e2d52
+      description: >-
+         In version 2.0.0, an unbounded strcpy allows a user-supplied string to overflow a
+         fixed-size stack buffer, potentially leading to arbitrary code execution or a denial
+         of service.
     - id: CVE-2026-34734
       url: https://www.cve.org/CVERecord?id=CVE-2026-34734
       fix_releases:
@@ -20,6 +41,85 @@
       description: >-
          Prior to version 1.14.2, an attacker who can control an `h5` file parsed by HDF5 can
          trigger a heap use-after-free condition in the H5T__conv_struct function.
+    - id: CVE-2026-26197
+      url: https://www.cve.org/CVERecord?id=CVE-2026-26197
+      fix_releases:
+        - 2.1.0
+      commit_hash: 91334a73a8ee22b83b847309858d6e679334d89d
+      commit_url: https://github.com/HDFGroup/hdf5/commit/91334a73a8ee22b83b847309858d6e679334d89d
+      description: >-
+         In version 2.0.0, if a file is corrupted such that an array datatype's size, the
+         number of elements, and the element size are not in agreement it can trigger an out of
+         bounds read.
+    - id: CVE-2026-19029
+      url: https://www.cve.org/CVERecord?id=CVE-2026-19029
+      fix_releases:
+        - 2.3.0
+      commit_hash: c6ae0e7d1665fec4ee353338fc29b7313135f810
+      commit_url: https://github.com/HDFGroup/hdf5/commit/c6ae0e7d1665fec4ee353338fc29b7313135f810
+      description: >-
+         A heap-based buffer over-read in H5Z__filter_scaleoffset() in src/H5Zscaleoffset.c in
+         HDF5 through 2.2.0 lets an attacker cause a denial of service (application crash) with
+         a crafted HDF5 file. When the stored minimum bits equal the full precision of the
+         datatype, the decoder copies d_nelmts * size bytes from the compressed chunk without
+         checking that the chunk holds that many bytes. Both values come from attacker-controlled
+         scale-offset filter parameters in the dataset's filter pipeline message.
+    - id: CVE-2026-19028
+      url: https://www.cve.org/CVERecord?id=CVE-2026-19028
+      fix_releases:
+        - 2.3.0
+      commit_hash: a3cf1ea82cc7a66e50029a688121e1b105a7ce88
+      commit_url: https://github.com/HDFGroup/hdf5/commit/a3cf1ea82cc7a66e50029a688121e1b105a7ce88
+      description: >-
+         H5Z__filter_fletcher32 in H5Zfletcher32.c in HDF5 prior to 2.3.0 computes the data
+         length to checksum by subtracting the 4-byte trailing checksum size from the input
+         buffer size without checking that the buffer is at least 4 bytes, allowing a size_t
+         underflow. This allows attackers to cause a denial of service (massively out-of-bounds
+         read and application crash in H5_checksum_fletcher32) via a crafted HDF5 file with a
+         Fletcher32-filtered chunk smaller than 4 bytes, triggered via H5Dread, e.g. by the
+         h5ls or h5dump tools.
+    - id: CVE-2026-19027
+      url: https://www.cve.org/CVERecord?id=CVE-2026-19027
+      fix_releases:
+        - 2.3.0
+      commit_hash: a3cf1ea82cc7a66e50029a688121e1b105a7ce88
+      commit_url: https://github.com/HDFGroup/hdf5/commit/a3cf1ea82cc7a66e50029a688121e1b105a7ce88
+      description: >-
+         The H5Z__nbit_decompress_one_byte, H5Z__nbit_decompress_one_nooptype, and
+         H5Z__nbit_decompress_one_atomic functions in H5Znbit.c in HDF5 prior to 2.3.0 advance
+         a read index into the compressed chunk buffer without bounding it against the buffer's
+         actual size. This allows attackers to cause an out-of-bounds heap read, and in
+         constrained cases disclosure of adjacent heap memory into decompressed dataset values,
+         via a crafted HDF5 file whose N-Bit filter parameters describe more decompressed data
+         than the stored compressed chunk actually contains, triggered via H5Dread, e.g. by
+         the h5ls or h5repack tools.
+    - id: CVE-2026-19026
+      url: https://www.cve.org/CVERecord?id=CVE-2026-19026
+      fix_releases:
+        - 2.3.0
+      commit_hash: 45641a29c52e4aa7d05f99d41126bb25b1226815
+      commit_url: https://github.com/HDFGroup/hdf5/commit/45641a29c52e4aa7d05f99d41126bb25b1226815
+      description: >-
+         H5Z__filter_nbit in H5Znbit.c in HDF5 prior to 2.3.0 dereferences cd_values[0]
+         through cd_values[4] without validating that cd_values is non-NULL or that cd_nelmts
+         is at least 5, the fixed size of the filter's header. This allows attackers to cause
+         a denial of service via a crafted HDF5 file that stores the N-Bit filter pipeline
+         message with zero client-data values, opened and read via H5Dread, e.g. by the h5ls
+         or h5repack tools.
+    - id: CVE-2026-19025
+      url: https://www.cve.org/CVERecord?id=CVE-2026-19025
+      fix_releases:
+        - 2.3.0
+      commit_hash: 793e96dec0390c4f0d111cbc7f9b32bff6f04f75
+      commit_url: https://github.com/HDFGroup/hdf5/commit/793e96dec0390c4f0d111cbc7f9b32bff6f04f75
+      description: >-
+         H5O__layout_decode in H5Olayout.c in HDF5 through 2.3.0 does not validate that a
+         chunked dataset's stored chunk-layout dimensionality matches its dataspace rank when
+         an existing dataset is opened, whereas this check is performed only at dataset-creation
+         time. This allows attackers to cause a denial of service (divide-by-zero and application
+         crash in H5S__hyper_iter_get_seq_list in src/H5Shyper.c) via a crafted HDF5 file with
+         mismatched chunk/dataspace ranks that is opened and read via H5Dopen2 and H5Dread,
+         e.g. by the h5repack tool.
     - id: CVE-2025-26200
       url: https://www.cve.org/CVERecord?id=CVE-2025-26200
       fix_releases:
