@@ -20,8 +20,8 @@
       description: >-
          Prior to version 1.14.2, an attacker who can control an `h5` file parsed by HDF5 can
          trigger a heap use-after-free condition in the H5T__conv_struct function.
-    - id: CVE-2025-26200
-      url: https://www.cve.org/CVERecord?id=CVE-2025-26200
+    - id: CVE-2026-26200
+      url: https://www.cve.org/CVERecord?id=CVE-2026-26200
       fix_releases:
         - 2.0.0
       commit_hash: 136739b37a9e1ecefe83883f0f422d283ae497e5
